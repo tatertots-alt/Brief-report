@@ -6,7 +6,7 @@
  * Why it exists: Catches subjective or open-ended words deterministically without relying on AI guesswork.
  */
 
-import type { VagueFlag } from '../../shared/types';
+import type { VagueFlag } from '../../shared/types.ts';
 
 interface VagueRule {
   word: string;

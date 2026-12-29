@@ -11,9 +11,9 @@ import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runPipeline } from './server/pipeline/runPipeline';
-import { checkRateLimit } from './server/rateLimit';
-import { MAX_REQUEST_CHARS, type PipelineProgressEvent } from './shared/types';
+import { runPipeline } from './server/pipeline/runPipeline.ts';
+import { checkRateLimit } from './server/rateLimit.ts';
+import { MAX_REQUEST_CHARS, type PipelineProgressEvent } from './shared/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -53,7 +53,7 @@ app.post('/api/analyse', async (req: Request, res: Response) => {
   const trimmed = rawInput.trim();
   if (trimmed.length === 0) {
     res.status(400).json({
-      error: 'Please paste a client request first, or click "Try an example".',
+      error: 'Please paste a client request first, or try "Clear request" or "Messy request".',
     });
     return;
   }
@@ -110,7 +110,22 @@ app.post('/api/analyse', async (req: Request, res: Response) => {
   }
 });
 
+app.use('/api/*', (_req: Request, res: Response) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
 app.use((err: unknown, _req: Request, res: Response, next: express.NextFunction) => {
+  if (
+    typeof err === 'object' &&
+    err !== null &&
+    (('type' in err && (err as { type?: unknown }).type === 'entity.too.large') ||
+      ('status' in err && (err as { status?: unknown }).status === 413))
+  ) {
+    res.status(413).json({
+      error: `That request is too large. Please keep it under ${MAX_REQUEST_CHARS.toLocaleString()} characters.`,
+    });
+    return;
+  }
   if (err instanceof SyntaxError && 'body' in err) {
     res.status(400).json({ error: 'Invalid request format. Please submit plain text.' });
     return;
@@ -151,9 +166,17 @@ async function startServer(): Promise<void> {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`BriefReady server running on http://localhost:${PORT}`);
   });
+
+  const shutdown = () => {
+    server.close(() => {
+      process.exit(0);
+    });
+  };
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
 }
 
 startServer().catch(() => {

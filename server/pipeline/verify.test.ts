@@ -8,8 +8,8 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifyQuotes } from './verify';
-import type { RawExtractedItem } from '../../shared/types';
+import { verifyQuotes } from './verify.ts';
+import type { RawExtractedItem } from '../../shared/types.ts';
 
 test('verifies an exact verbatim quote and records character positions', () => {
   const original = 'We need Stripe payments and a contact page by Friday.';

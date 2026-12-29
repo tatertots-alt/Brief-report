@@ -6,7 +6,7 @@
  * Why it exists: Stops the AI from inventing details by checking every quote exists verbatim.
  */
 
-import type { RawExtractedItem, VerifiedItem } from '../../shared/types';
+import type { RawExtractedItem, VerifiedItem } from '../../shared/types.ts';
 
 function findExactQuotePosition(
   originalText: string,

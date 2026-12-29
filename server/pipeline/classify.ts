@@ -6,7 +6,7 @@
  * Why it exists: Enforces the core BriefReady rule — Confirmed only when verified AND specific.
  */
 
-import type { ClassifiedItem, VagueFlag, VerifiedItem } from '../../shared/types';
+import type { ClassifiedItem, VagueFlag, VerifiedItem } from '../../shared/types.ts';
 
 const HEDGING_PATTERN = /\b(maybe|probably|roughly|approximately|either|or so|not sure|unsure|tbd|tbc|might|possibly|ideally|sometime|eventually)\b/i;
 

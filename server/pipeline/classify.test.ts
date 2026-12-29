@@ -8,9 +8,9 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyItems } from './classify';
-import { detectVagueness } from './vagueness';
-import { verifyQuotes } from './verify';
+import { classifyItems } from './classify.ts';
+import { detectVagueness } from './vagueness.ts';
+import { verifyQuotes } from './verify.ts';
 
 test('marks a verified, specific quote as Confirmed', () => {
   const original = 'We will use Stripe for payments and keep oakandcrumb.com.';

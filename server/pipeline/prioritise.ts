@@ -11,7 +11,7 @@ import {
   type ClassifiedItem,
   type ClientQuestion,
   type VagueFlag,
-} from '../../shared/types';
+} from '../../shared/types.ts';
 
 function impactLabel(impact: number): string {
   if (impact >= 5) return 'Critical scope impact';

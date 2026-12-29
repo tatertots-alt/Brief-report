@@ -11,7 +11,7 @@ import type {
   ClientQuestion,
   DeliverableChecklistItem,
   EditableBrief,
-} from '../../shared/types';
+} from '../../shared/types.ts';
 
 export const TBC = 'To be confirmed';
 

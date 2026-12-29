@@ -7,9 +7,9 @@
  */
 
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { runPipeline } from '../server/pipeline/runPipeline';
-import { checkRateLimit } from '../server/rateLimit';
-import { MAX_REQUEST_CHARS } from '../shared/types';
+import { runPipeline } from '../server/pipeline/runPipeline.ts';
+import { checkRateLimit } from '../server/rateLimit.ts';
+import { MAX_REQUEST_CHARS } from '../shared/types.ts';
 
 interface VercelRequest extends IncomingMessage {
   body?: { text?: unknown };
@@ -39,9 +39,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const rawInput = req.body?.text;
+  let parsedBody = req.body;
+  if (typeof parsedBody === 'string') {
+    try {
+      parsedBody = JSON.parse(parsedBody) as { text?: unknown };
+    } catch {
+      res.status(400).json({ error: 'Invalid request format. Please submit plain text.' });
+      return;
+    }
+  }
+
+  const rawInput = parsedBody?.text;
   if (typeof rawInput !== 'string' || rawInput.trim().length === 0) {
-    res.status(400).json({ error: 'Please paste a client request first, or click "Try an example".' });
+    res.status(400).json({
+      error: 'Please paste a client request first, or try "Clear request" or "Messy request".',
+    });
+    return;
+  }
+
+  if (rawInput.trim().length < 5) {
+    res.status(400).json({
+      error: 'Please paste at least a short sentence so BriefReady has something to analyse.',
+    });
     return;
   }
 

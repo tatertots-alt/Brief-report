@@ -7,8 +7,8 @@
  * Why it exists: Turns unstructured text into structured candidates while treating pasted text strictly as data.
  */
 
-import type { ItemCategory, RawExtractedItem, SentenceSpan } from '../../shared/types';
-import { getGeminiClient } from './geminiClient';
+import type { ItemCategory, RawExtractedItem, SentenceSpan } from '../../shared/types.ts';
+import { getGeminiClient } from './geminiClient.ts';
 
 export const MODEL_NAME = 'gemini-4-hydrogen';
 const GEMINI_TIMEOUT_MS = 12_000;

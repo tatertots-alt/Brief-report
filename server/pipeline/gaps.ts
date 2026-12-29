@@ -6,7 +6,7 @@
  * Why it exists: Makes sure key decisions are never overlooked before work starts.
  */
 
-import type { ClassifiedItem, GapDefinition, GapKey } from '../../shared/types';
+import type { ClassifiedItem, GapDefinition, GapKey } from '../../shared/types.ts';
 
 export const REQUIRED_CHECKLIST: GapDefinition[] = [
   {

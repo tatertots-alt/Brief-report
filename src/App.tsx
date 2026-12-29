@@ -50,9 +50,32 @@ function loadSavedDraft(): SavedDraft | null {
   try {
     const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as SavedDraft;
+    const parsed = JSON.parse(raw) as Partial<SavedDraft>;
     if (!parsed || typeof parsed.requestText !== 'string') return null;
-    return parsed;
+
+    const validResult =
+      parsed.result &&
+      Array.isArray(parsed.result.items) &&
+      parsed.result.brief &&
+      parsed.result.summary
+        ? parsed.result
+        : null;
+
+    return {
+      requestText: parsed.requestText,
+      result: validResult,
+      brief: validResult ? (parsed.brief ?? validResult.brief) : null,
+      checklist: validResult
+        ? Array.isArray(parsed.checklist)
+          ? parsed.checklist
+          : validResult.deliverablesChecklist
+        : [],
+      questions: validResult
+        ? Array.isArray(parsed.questions)
+          ? parsed.questions
+          : validResult.questions
+        : [],
+    };
   } catch {
     return null;
   }
@@ -154,6 +177,7 @@ export default function App() {
     setQuestions([]);
     setErrorMessage(null);
     setIsSubmitting(false);
+    setActiveTab('results');
     setStepStates(createInitialStepStates());
     setView('landing');
   };

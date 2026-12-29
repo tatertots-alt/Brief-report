@@ -10,15 +10,15 @@ import type {
   AnalysisResult,
   PipelineStepId,
   PipelineStepStatus,
-} from '../../shared/types';
-import { classifyItems } from './classify';
-import { composeBrief } from './compose';
-import { extractItems } from './extract';
-import { detectGaps } from './gaps';
-import { prioritiseQuestions } from './prioritise';
-import { segmentText } from './segment';
-import { detectVagueness } from './vagueness';
-import { verifyQuotes } from './verify';
+} from '../../shared/types.ts';
+import { classifyItems } from './classify.ts';
+import { composeBrief } from './compose.ts';
+import { extractItems } from './extract.ts';
+import { detectGaps } from './gaps.ts';
+import { prioritiseQuestions } from './prioritise.ts';
+import { segmentText } from './segment.ts';
+import { detectVagueness } from './vagueness.ts';
+import { verifyQuotes } from './verify.ts';
 
 export type ProgressReporter = (
   step: PipelineStepId,

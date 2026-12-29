@@ -8,11 +8,23 @@
 
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
+const PRUNE_THRESHOLD = 200;
 
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
+function pruneExpired(now: number): void {
+  if (buckets.size < PRUNE_THRESHOLD) return;
+  for (const [key, entry] of buckets.entries()) {
+    if (now >= entry.resetAt) {
+      buckets.delete(key);
+    }
+  }
+}
+
 export function checkRateLimit(key: string): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
+  pruneExpired(now);
+
   const entry = buckets.get(key);
 
   if (!entry || now >= entry.resetAt) {

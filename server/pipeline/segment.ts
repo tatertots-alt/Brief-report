@@ -6,7 +6,7 @@
  * Why it exists: Gives later steps exact character positions so highlights always map cleanly to the original text.
  */
 
-import type { SentenceSpan } from '../../shared/types';
+import type { SentenceSpan } from '../../shared/types.ts';
 
 function isAbbreviation(text: string, dotIndex: number): boolean {
   const before = text.slice(Math.max(0, dotIndex - 6), dotIndex + 1).toLowerCase();

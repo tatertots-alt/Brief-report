@@ -8,7 +8,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runPipeline } from './runPipeline';
+import { runPipeline } from './runPipeline.ts';
 
 test('"We do not need a blog" is an exclusion constraint, not a feature or deliverable', async () => {
   process.env.DISABLE_AI = 'true';

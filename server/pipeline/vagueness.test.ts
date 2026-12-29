@@ -8,7 +8,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectVagueness } from './vagueness';
+import { detectVagueness } from './vagueness.ts';
 
 test('detects required vague terms with exact offsets, reasons, and questions', () => {
   const text = 'We need a modern, simple site quickly, ideally ASAP or soon, with some pages, etc.';
