@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady",
+  "description": "Turn messy client project requests into clear, editable briefs that separate confirmed facts from open questions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
